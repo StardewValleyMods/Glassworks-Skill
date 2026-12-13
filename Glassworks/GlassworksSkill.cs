@@ -23,7 +23,9 @@ public class GlassworksSkill : Skills.Skill
     public GlassworksSkill(IModHelper helper) : base(SkillId)
     {
         _helper = helper;
-        _helper.Events.GameLoop.DayStarted += GameLoopOnDayStarted;
+
+        Icon = Assets.GlassworksIcon;
+        SkillsPageIcon = Assets.GlassworksIconSmall;
 
         ExperienceBarColor = ModConfig.Instance.ExperienceBarColor;
         ExperienceCurve = ModConfig.Instance.ExperienceCurve;
@@ -46,14 +48,6 @@ public class GlassworksSkill : Skills.Skill
         Professions.Add(Resourceful);
         Professions.Add(Proficient);
         ProfessionsForLevels.Add(new ProfessionPair(10, Resourceful, Proficient, Glassmith));
-    }
-
-    private void GameLoopOnDayStarted(object? sender, DayStartedEventArgs e)
-    {
-        Icon = Assets.GlassworksIcon;
-        SkillsPageIcon = Assets.GlassworksIconSmall;
-
-        _helper.Events.GameLoop.DayStarted -= GameLoopOnDayStarted;
     }
 
     public override string GetName()
